@@ -1,0 +1,36 @@
+
+#include <stdio.h>
+#include "student.h"
+
+void inputStudents(struct Student s[], int *count) {
+    int n, i, j;
+    printf("\nHow many students do you want to add? ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        if (*count >= MAX_STUDENTS) {
+            printf("Student limit reached!\n");
+            break;
+        }
+
+        int idx = *count;
+        printf("\n--- Enter Details for Student %d ---\n", idx + 1);
+        printf("Roll Number: ");
+        scanf("%d", &s[idx].rollNo);
+
+        printf("Name: ");
+        scanf(" %[^\n]", s[idx].name);
+
+        for (j = 0; j < SUBJECTS; j++) {
+            do {
+                printf("Marks for Subject %d (0-100): ", j + 1);
+                scanf("%f", &s[idx].marks[j]);
+                if (s[idx].marks[j] < 0 || s[idx].marks[j] > 100) {
+                    printf("Invalid! Enter marks between 0 and 100.\n");
+                }
+            } while (s[idx].marks[j] < 0 || s[idx].marks[j] > 100);
+        }
+        (*count)++;
+    }
+    printf("\nData saved successfully!\n");
+}
